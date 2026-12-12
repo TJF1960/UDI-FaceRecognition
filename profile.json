@@ -1,0 +1,377 @@
+{
+  "editors": [
+    {
+      "id": "FR_YESNO",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR_ONLINE",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR_PRESENT",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Away",
+            "1": "Present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR_COUNT",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 2147483647,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_MS",
+      "ranges": [
+        {
+          "uom": "42",
+          "min": 0,
+          "max": 2147483647,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_SECS",
+      "ranges": [
+        {
+          "uom": "58",
+          "min": 0,
+          "max": 2147483647,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_PERCENT",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_SIM",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_TIMESTAMP",
+      "ranges": [
+        {
+          "uom": "151",
+          "min": 0,
+          "max": 2147483647,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "FR_CAMERA",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5",
+          "names": {
+            "0": "None",
+            "1": "Camera 1",
+            "2": "Camera 2",
+            "3": "Camera 3",
+            "4": "Camera 4",
+            "5": "Camera 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Face Recognition Controller",
+      "properties": [
+        {
+          "id": "CAM_COUNT",
+          "name": "Cameras Configured",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "PEOPLE_COUNT",
+          "name": "People Configured",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "QUEUE_DEPTH",
+          "name": "Recognition Queue",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "LAST_PROC_MS",
+          "name": "Last Process ms",
+          "editor": "FR_MS"
+        },
+        {
+          "id": "UNKNOWN_EVT",
+          "name": "Unknown Event",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "LAST_CAMERA",
+          "name": "Last Camera",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "LAST_SLOT",
+          "name": "Last Person Slot",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "QUERY",
+            "name": "Query",
+            "native": "true"
+          },
+          {
+            "id": "DISCOVER",
+            "name": "Reload Configuration",
+            "native": "false"
+          },
+          {
+            "id": "CLREVT",
+            "name": "Clear Events",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Face Recognition Camera",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Camera Online",
+          "editor": "FR_ONLINE"
+        },
+        {
+          "id": "MOTION",
+          "name": "Motion",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "FACE_SEEN",
+          "name": "Face Detected",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "KNOWN_FACES",
+          "name": "Known Faces",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "UNKNOWN_FACES",
+          "name": "Unknown Faces",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "FACE_COUNT",
+          "name": "Faces",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "LAST_SLOT",
+          "name": "Last Person Slot",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "MATCH_PCT",
+          "name": "Match Strength",
+          "editor": "FR_PERCENT"
+        },
+        {
+          "id": "PROC_MS",
+          "name": "Process Time ms",
+          "editor": "FR_MS"
+        },
+        {
+          "id": "MOTION_NOFACE",
+          "name": "Motion / No Face",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "UNKNOWN_EVT",
+          "name": "Unknown Event",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "FAILURES",
+          "name": "Consecutive Failures",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "LAST_OK_AGE",
+          "name": "Last Success Age sec",
+          "editor": "FR_SECS"
+        },
+        {
+          "id": "RECONNECT_S",
+          "name": "Reconnect Delay sec",
+          "editor": "FR_SECS"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "QUERY",
+            "name": "Query",
+            "native": "true"
+          },
+          {
+            "id": "TESTCAP",
+            "name": "Test Capture",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "person",
+      "name": "Recognized Person",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Present",
+          "editor": "FR_PRESENT"
+        },
+        {
+          "id": "LAST_SEEN",
+          "name": "Last Seen",
+          "editor": "FR_TIMESTAMP"
+        },
+        {
+          "id": "DETECT_EVT",
+          "name": "Detected Event",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "MATCH_PCT",
+          "name": "Match Strength",
+          "editor": "FR_PERCENT"
+        },
+        {
+          "id": "LAST_CAM_NAME",
+          "name": "Last Camera",
+          "editor": "FR_CAMERA"
+        },
+        {
+          "id": "ARRIVAL_EVT",
+          "name": "Arrival Event",
+          "editor": "FR_YESNO"
+        },
+        {
+          "id": "ENROLL_COUNT",
+          "name": "Enrollment Samples",
+          "editor": "FR_COUNT"
+        },
+        {
+          "id": "FACE_SIM",
+          "name": "Face Similarity x1000",
+          "editor": "FR_SIM"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "QUERY",
+            "name": "Query",
+            "native": "true"
+          },
+          {
+            "id": "ENROLL",
+            "name": "Capture Enrollment Sample",
+            "native": "false"
+          },
+          {
+            "id": "CLRENR",
+            "name": "DELETE ALL FACE SAMPLES",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}

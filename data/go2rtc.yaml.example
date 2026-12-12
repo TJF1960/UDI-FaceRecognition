@@ -1,0 +1,6 @@
+# Configure Wyze using go2rtc WebUI > Add > Wyze.
+# go2rtc will generate the Wyze stream URL after account discovery.
+# Keep this file free of credentials if you do not want them stored here.
+api:
+  listen: "127.0.0.1:1984"
+streams: {}
